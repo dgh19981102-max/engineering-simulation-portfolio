@@ -10,12 +10,13 @@
 %   NSGA-II (Deb et al., 2002) is used here in place of MOPSO.
 %
 % Usage
-%   Run the script from its own folder:  >> helical_gear_nsga2
+%   Run the script from its own folder or via run('01-helical-gear-nsga2/helical_gear_nsga2.m').
 %   The helper functions live in separate .m files in the same folder
 %   (evaluate_population, tooth_factors, calculate_transverse_contact_ratio,
 %   fast_non_dominated_sort, crowding_distance, genetic_operators,
-%   select_next_population, solve_inv). The script sets rng(42) before
-%   initialising the population, so runs are repeatable; change the seed in
+%   select_next_population, solve_inv); this folder is added to the path
+%   automatically before execution. The script sets rng(1) before initialising
+%   the population to reproduce the README reference front; change the seed in
 %   the "Reproducibility" section below for a different run.
 %
 % Inputs
@@ -49,11 +50,13 @@
 
 clear; clc; close all;
 
+% Ensure sibling helper functions are visible even when invoked from another folder.
+addpath(fileparts(mfilename('fullpath')));
+
 %% Reproducibility
-% Fixed seed, set before the population is initialised, so the Pareto front
-% is repeatable run to run (the original single-file version set no seed).
+% Fixed seed matching the reference Pareto front in README.md (rng(1)).
 % rng is supported by both MATLAB and GNU Octave.
-rng(42);
+rng(1);
 
 %% Problem parameters
 % Operating point and material data. Values follow the reference paper.
